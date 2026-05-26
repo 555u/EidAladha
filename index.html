@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد الأضحى المبارك</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Tahoma",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at top,#17624a,#08271e 75%);
+    color:white;
+    position:relative;
+}
+
+/* moon */
+.moon{
+    position:absolute;
+    top:40px;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    box-shadow:
+        -18px 0 0 #f7d97c,
+        0 0 35px rgba(255,220,110,.35);
+    animation:moonGlow 4s ease-in-out infinite;
+}
+
+@keyframes moonGlow{
+    50%{
+        transform:scale(1.05);
+        box-shadow:
+            -18px 0 0 #f7d97c,
+            0 0 55px rgba(255,220,110,.45);
+    }
+}
+
+/* lanterns */
+.lantern{
+    position:absolute;
+    top:0;
+    width:45px;
+    height:70px;
+    background:linear-gradient(#d4af37,#f8df88);
+    border-radius:12px;
+    box-shadow:0 0 18px rgba(255,215,0,.25);
+    animation:swing 3s ease-in-out infinite;
+}
+
+.lantern::before{
+    content:"";
+    position:absolute;
+    top:-40px;
+    left:50%;
+    width:2px;
+    height:40px;
+    background:#d4af37;
+}
+
+.left{
+    left:12%;
+}
+
+.right{
+    right:12%;
+    animation-delay:1s;
+}
+
+@keyframes swing{
+    0%,100%{
+        transform:rotate(-4deg);
+    }
+    50%{
+        transform:rotate(4deg);
+    }
+}
+
+/* sparkles */
+.sparkle{
+    position:absolute;
+    color:#ffd966;
+    font-size:18px;
+    animation:float 7s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+/* card */
+.card{
+    width:min(92%,820px);
+    background:rgba(255,255,255,.05);
+    border:2px solid rgba(212,175,55,.75);
+    border-radius:28px;
+    padding:60px 35px;
+    text-align:center;
+    position:relative;
+    backdrop-filter:blur(10px);
+    box-shadow:
+        0 0 40px rgba(212,175,55,.18);
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* corners */
+.corner{
+    position:absolute;
+    width:85px;
+    height:85px;
+    border:3px solid #d4af37;
+}
+
+.tl{top:15px;right:15px;border-left:none;border-bottom:none;}
+.tr{top:15px;left:15px;border-right:none;border-bottom:none;}
+.bl{bottom:15px;right:15px;border-left:none;border-top:none;}
+.br{bottom:15px;left:15px;border-right:none;border-top:none;}
+
+h1{
+    color:#ffe082;
+    font-size:2.5rem;
+    margin-bottom:12px;
+}
+
+.sub{
+    color:#f5e6a5;
+    margin-bottom:28px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    font-size:1.1rem;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+button{
+    border:none;
+    padding:14px 30px;
+    border-radius:14px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    background:
+        linear-gradient(135deg,#d4af37,#f4d03f);
+    color:#073125;
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 0 18px rgba(255,215,0,.35);
+}
+
+.message{
+    display:none;
+    margin-top:35px;
+    line-height:2.3;
+    font-size:1.35rem;
+    animation:fadeUp .8s ease;
+}
+
+.signature{
+    margin-top:28px;
+    color:#ffe082;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="lantern left"></div>
+<div class="lantern right"></div>
+
+<div class="sparkle" style="left:8%;animation-delay:0s;">✦</div>
+<div class="sparkle" style="left:20%;animation-delay:2s;">✦</div>
+<div class="sparkle" style="left:40%;animation-delay:4s;">✦</div>
+<div class="sparkle" style="left:65%;animation-delay:1s;">✦</div>
+<div class="sparkle" style="left:82%;animation-delay:3s;">✦</div>
+
+<div class="card">
+
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <h1>عيد الأضحى المبارك</h1>
+
+    <div class="sub">
+        اكتب الاسم، وخل التهنئة توصل من القلب
+    </div>
+
+    <input
+        id="nameInput"
+        placeholder="اكتب الاسم هنا">
+
+    <button onclick="showGreeting()">
+        عرض التهنئة
+    </button>
+
+    <div class="message" id="msgBox">
+        <div id="poem"></div>
+
+        <div class="signature">
+            مع خالص التهاني والتبريكات<br>
+            من راشد البلوشي
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showGreeting(){
+
+    const name =
+        document.getElementById("nameInput").value.trim()
+        || "لك";
+
+    document.getElementById("poem").innerHTML=
+    `
+    أهنيك بالعيد من خاطرٍ لك يحب الخير<br>
+    ومن قلبٍ له قدرك ومكانك كبير<br><br>
+
+    عسى عيدك يا ${name} يجي بالفرح والتباشير<br>
+    وتعيش أيامك سعادةٍ وعمرٍ منير
+    `;
+
+    document.getElementById("msgBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
